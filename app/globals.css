@@ -44,6 +44,7 @@ button { font: inherit; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .brand { display: flex; flex-direction: column; }
 .brand strong { font-size: 1.15rem; }
+.brand-home { color: inherit; text-decoration: none; }
 .brand span { color: var(--muted); font-size: 0.92rem; }
 .modes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .modes li { font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--raised); }
@@ -139,11 +140,18 @@ button { font: inherit; }
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Bengali", sans-serif;
   line-height: 1.5;
 }
+.site [lang="sat"], .site:lang(sat) { font-family: "Noto Sans Ol Chiki", system-ui, sans-serif; }
 .site { --site-accent: #5a3fd1; max-width: 640px; margin: 0 auto; padding: 20px 20px 96px; color: #17161c; background: #ffffff; min-height: 420px; }
 .site-page .site { min-height: 100vh; }
 .cap-end { list-style: none; height: 1px; }
-.site-lang { text-align: right; margin: 0 0 8px; font-size: 0.9rem; }
-.site-lang a { color: var(--site-accent); }
+.site-langs { position: relative; margin: 0 0 8px; display: flex; justify-content: flex-end; font-size: 0.92rem; }
+.site-langs summary { cursor: pointer; list-style: none; padding: 6px 12px; border: 1px solid #e2e0da; border-radius: 999px; color: var(--site-accent); font-weight: 600; }
+.site-langs summary::-webkit-details-marker { display: none; }
+.site-langs summary::after { content: ' \25BE'; }
+.site-langs ul { position: absolute; top: 40px; inset-inline-end: 0; z-index: 5; list-style: none; margin: 0; padding: 6px; width: min(320px, 90vw); max-height: 60vh; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #fff; border: 1px solid #e2e0da; border-radius: 14px; box-shadow: 0 12px 32px rgba(23, 22, 28, 0.12); }
+.site-langs li a { display: flex; flex-direction: column; padding: 7px 10px; border-radius: 10px; color: #17161c; text-decoration: none; }
+.site-langs li a:hover, .site-langs li a[aria-current] { background: #eeeafc; }
+.site-langs li small { color: #5f5d68; font-size: 0.72rem; }
 .site-head { border-bottom: 1px solid #e2e0da; padding-bottom: 16px; }
 .site-kind { margin: 0; color: #5f5d68; font-size: 0.95rem; }
 .site-name { margin: 4px 0 10px; font-size: 2rem; line-height: 1.2; overflow-wrap: anywhere; }

@@ -12,6 +12,7 @@ import { interpret } from '@/lib/nlu/index.js';
 import { emptyShop } from '@/lib/call/shop.js';
 import { SAMPLES } from '@/lib/call/samples.js';
 import { LANGUAGES } from '@/lib/nlu/lexicon.js';
+import { SITE_LANGUAGES, textDir } from '@/lib/call/languages.js';
 import { BrowserVoice, TypedVoice, CloudVoice, ScriptedVoice, browserCanListen } from '@/lib/client/voice.js';
 import { Ringer, StreetNoise, unlockAudio } from '@/lib/client/audio.js';
 
@@ -401,14 +402,14 @@ export default function CallDemo() {
   }
 
   const setOption = (key) => (e) => setOptions((o) => ({ ...o, [key]: e.target.checked }));
-  const siteLang = previewLang === 'en' ? 'en' : preview.shop.language ?? 'hi';
+  const siteLang = previewLang === 'owner' ? preview.shop.language ?? 'hi' : previewLang;
   const typedMode = options.typed || !canListen;
 
   return (
     <>
       <header className="top">
         <div className="brand">
-          <strong>Showcaseme™ for Business</strong>
+          <a className="brand-home" href="/"><strong>Showcaseme™ for Business</strong></a>
           <span>A website for a local shop, made on one phone call, in the owner&apos;s own language.</span>
         </div>
         <ul className="modes" aria-label="What is switched on">
@@ -534,7 +535,7 @@ export default function CallDemo() {
             <label className="preview-lang">Labels in{' '}
               <select value={previewLang} onChange={(e) => setPreviewLang(e.target.value)}>
                 <option value="owner">the owner&apos;s language</option>
-                <option value="en">English</option>
+                {SITE_LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.code === 'en' ? 'English' : `${l.native} (${l.name})`}</option>)}
               </select>
             </label>
             {liveSlug && <a className="btn small" href={`/b/${liveSlug}`} target="_blank" rel="noopener">Open the live page</a>}
@@ -547,7 +548,7 @@ export default function CallDemo() {
             </div>
           )}
           <div className="browser">
-            <div className="site">
+            <div className="site" lang={siteLang} dir={textDir(siteLang)}>
               <ShopSite shop={preview.shop} lang={siteLang} pending={preview.pending} />
             </div>
           </div>

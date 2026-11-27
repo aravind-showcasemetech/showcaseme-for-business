@@ -16,8 +16,14 @@ during the hackathon, 27 to 30 November 2026.
 docker compose up
 ```
 
-Open <http://localhost:3000> in **Chrome or Edge** (their speech recognition is built in), allow the
-microphone, and press **Give a missed call**. No keys are needed: everything below works without them.
+Open <http://localhost:3000> for the landing page (the problem, how it works, the languages), then
+**Try the call**, or go straight to <http://localhost:3000/try> in **Chrome or Edge** (their speech
+recognition is built in). Allow the microphone and press **Give a missed call**. No keys are needed:
+everything below works without them.
+
+Every shop's website can be read in **23 languages**: India's 22 scheduled languages and English. A
+customer picks theirs from the menu on the shop's page (`/b/<shop>?lang=ta`); Urdu, Kashmiri and Sindhi
+read right to left. The owner talks to the assistant in seven of them today (below).
 
 One Next.js app does everything: the call page, the shops' public pages and the API routes. There is
 no separate backend.
@@ -119,12 +125,15 @@ Next.js (App Router), React and plain JavaScript. The only dependencies are `nex
 
 ```
 app/
-  page.jsx            the call page
+  page.jsx            the landing page: problem, how it works, features, languages
+  landing.css         its styles: bento grid, marquees, sticky sections, scroll progress
+  try/page.jsx        the call page
   b/[slug]/page.jsx   a shop's public website, rendered on the server for every visit
   api/...             API routes; each one points to its handler in lib/server/api.js
   healthz/route.js    health check
 components/
   CallDemo.jsx        the phone screen, captions, keypad, sample calls, published shops
+  landing/            marquee, scroll reveal, and the language picker that redraws a sample shop
   ShopSite.jsx        the shop's website, drawn the same way in the preview and on the live page
   TrackTaps.jsx       counts taps on Call, WhatsApp and Directions
 lib/
@@ -132,11 +141,12 @@ lib/
     flow.js           a state machine from what was heard to what to say and do next
     script.js         everything the assistant says, in 7 languages, and how it reads values back
     shop.js, site.js  the shop record, the changes an owner can make, the page's labels and links
+    languages.js      the 23 languages a website can be read in, with script direction
     samples.js        the scripted owner for the sample calls
   nlu/                rule-based understanding: numbers, yes/no, items, hours, address, changes
   server/             API handlers, checks on every input, the JSON store, optional AI and cloud speech
   client/             browser speech, cloud speech, sample voice, ring and street noise
-test/                 41 tests: understanding in seven languages, the whole call, the sample calls, the API
+test/                 42 tests: understanding in seven languages, websites in 23, the whole call, the sample calls, the API
 ```
 
 ### From browser to phone line
@@ -163,6 +173,12 @@ npm test
   for seven languages; unusual phrasings, dialects and long rambling answers need the AI key. The
   Tamil, Telugu, Kannada, Bengali and Marathi lines were written for this prototype and should be
   checked by native speakers.
+- The website labels in the other 16 languages were also drafted for this prototype. Gujarati,
+  Punjabi, Malayalam, Odia, Assamese, Urdu and Nepali are closest to ready; Konkani, Maithili, Dogri,
+  Bodo, Sanskrit, Kashmiri, Sindhi, Manipuri and Santali most need a native speaker's review. Day and
+  month names come from the browser's own language data, so they are standard everywhere.
+- Santali is written in Ol Chiki, which some devices cannot show without the Noto Sans Ol Chiki font
+  (the page loads it when online).
 - WhatsApp and SMS messages are shown on screen, not sent.
 - A shop can only be changed from its own phone number, checked on the server; real phone calls
   would prove the number through the phone line itself.

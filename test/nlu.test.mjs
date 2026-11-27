@@ -192,3 +192,24 @@ test('makes web addresses from shop names in any Indian script', () => {
   assert.equal(slugify('Sharma General Store', '9845012345'), 'sharma-general-store');
   assert.equal(slugify('!!', '9845012345'), 'shop-2345');
 });
+
+test('a shop website reads in all 23 languages: labels, shop types, hours and dates', async () => {
+  const { SITE_LANGUAGES } = await import('../lib/call/languages.js');
+  const { LABELS } = await import('../lib/call/site.js');
+  const { categoryLabel, hoursName, dateName } = await import('../lib/call/script.js');
+  assert.equal(SITE_LANGUAGES.length, 23);
+  const hours = { sun: null, mon: { open: '10:00', close: '21:00' }, tue: null, wed: null, thu: null, fri: null, sat: null };
+  for (const { code } of SITE_LANGUAGES) {
+    for (const key of Object.keys(LABELS.en)) assert.ok(LABELS[code]?.[key] !== undefined, `${code} label ${key}`);
+    for (const cat of ['kirana', 'tailor', 'salon', 'mechanic', 'tiffin', 'other']) {
+      assert.ok(categoryLabel(cat, code), `${code} ${cat}`);
+      if (code !== 'en') assert.notEqual(categoryLabel(cat, code), categoryLabel(cat, 'en'), `${code} ${cat} is translated`);
+    }
+    const h = hoursName(hours, code);
+    assert.ok(h && !h.includes('{'), `${code} hours: ${h}`);
+    if (code !== 'en') {
+      assert.doesNotMatch(h, /Monday|Sunday|\bam\b|\bpm\b/, `${code} hours are not in English: ${h}`);
+      assert.doesNotMatch(dateName('2026-11-29', code), /Sunday|November/, `${code} date`);
+    }
+  }
+});
