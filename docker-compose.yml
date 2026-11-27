@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Without these the app runs fully on built-in rules and the browser's voice.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-}
+    volumes:
+      - shop-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  shop-data:
