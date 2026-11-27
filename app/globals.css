@@ -49,7 +49,8 @@ button { font: inherit; }
 .modes li { font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--raised); }
 
 .layout { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 24px; padding: 24px; max-width: 1200px; margin: 0 auto; align-items: start; }
-@media (max-width: 860px) { .layout { grid-template-columns: 1fr; padding: 16px; } }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+.phone, .preview { min-width: 0; }
 
 .phone-frame { background: var(--phone); color: var(--phone-ink); border-radius: 28px; padding: 22px 18px; min-height: 640px; display: flex; flex-direction: column; }
 .phone-frame a { color: #c9bcff; }
@@ -67,7 +68,7 @@ button { font: inherit; }
 .options label { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; }
 .sample { font-size: 0.88rem; color: #c8c6d3; border: 1px solid #2d2b36; border-radius: 14px; padding: 10px 12px; }
 .sample p { margin: 0 0 8px; }
-.sample-row { display: flex; gap: 8px; }
+.sample-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .sample-row select { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid #3a3846; background: #1f1e27; color: var(--phone-ink); }
 .tips { margin-top: auto; font-size: 0.85rem; color: #aeacba; border-top: 1px solid #2d2b36; padding-top: 12px; }
 .tips p { margin: 0 0 6px; }
