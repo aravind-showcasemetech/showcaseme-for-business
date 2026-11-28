@@ -13,6 +13,9 @@ during the hackathon, 27 to 30 November 2026.
 **Demo video (2:22):** <https://youtu.be/h_NqUW6yq4g>: a setup call in Hindi, the website it makes,
 the 23 languages it reads in, and an update call. Every scene is recorded from this app.
 
+**Live:** <https://showcaseme-for-business.vercel.app> (open **Try the call** in Chrome or Edge, or play
+a sample call).
+
 ## Run it
 
 ```bash
