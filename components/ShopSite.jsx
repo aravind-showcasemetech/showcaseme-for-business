@@ -10,8 +10,10 @@ function Empty({ children }) {
   return <span className="site-empty">{children}</span>;
 }
 
-function Action({ kind, label, href }) {
+function Action({ kind, label, href, sample }) {
   if (!href) return <span className={`site-btn site-btn-${kind} is-off`}>{label}</span>;
+  // A sample shop's number is made up and may belong to a real person, so its buttons go nowhere.
+  if (sample) return <span className={`site-btn site-btn-${kind} is-sample`} aria-disabled="true">{label}</span>;
   return (
     <a
       className={`site-btn site-btn-${kind}`}
@@ -29,8 +31,9 @@ function Action({ kind, label, href }) {
  * @param shop     the shop record
  * @param lang     language for the labels: the owner's language or 'en'; the owner's own words stay as said
  * @param pending  { step, value } heard but not yet confirmed: shown in grey in the preview
+ * @param sample   a made-up shop: the call, WhatsApp and directions buttons are drawn but go nowhere
  */
-export default function ShopSite({ shop, lang = shop.language ?? 'en', pending = null, now = new Date() }) {
+export default function ShopSite({ shop, lang = shop.language ?? 'en', pending = null, now = new Date(), sample = false }) {
   const L = labels(lang);
   const isPending = (step) => pending?.step === step;
   const view = { ...shop };
@@ -98,9 +101,9 @@ export default function ShopSite({ shop, lang = shop.language ?? 'en', pending =
       </section>
 
       <nav className="site-actions">
-        <Action kind="call" label={L.call} href={l.call} />
-        <Action kind="whatsapp" label={L.whatsapp} href={l.whatsapp} />
-        <Action kind="directions" label={L.directions} href={l.directions} />
+        <Action kind="call" label={L.call} href={l.call} sample={sample} />
+        <Action kind="whatsapp" label={L.whatsapp} href={l.whatsapp} sample={sample} />
+        <Action kind="directions" label={L.directions} href={l.directions} sample={sample} />
       </nav>
       <footer className="site-foot">{L.madeBy}</footer>
     </>

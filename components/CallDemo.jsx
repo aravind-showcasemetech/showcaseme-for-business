@@ -409,7 +409,7 @@ export default function CallDemo() {
     <>
       <header className="top">
         <div className="brand">
-          <a className="brand-home" href="/"><strong>Showcaseme™ for Business</strong></a>
+          <a className="brand-home" href="/"><strong>Showcaseme for Business</strong></a>
           <span>A website for a local shop, made on one phone call, in the owner&apos;s own language.</span>
         </div>
         <ul className="modes" aria-label="What is switched on">
@@ -573,7 +573,7 @@ export default function CallDemo() {
       </section>
 
       <footer className="foot">
-        <p>Prototype for India Runs on Voice (Scaler × Wispr Flow). The call runs in the browser here; a telephony provider replaces it for real phone lines. Showcaseme™ is a trademark of SHOWCASEME TECHNOLOGIES PRIVATE LIMITED.</p>
+        <p>Prototype for India Runs on Voice (Scaler × Wispr Flow). The call runs in the browser here; a telephony provider replaces it for real phone lines.</p>
       </footer>
     </>
   );

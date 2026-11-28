@@ -30,7 +30,7 @@ export default function LanguagePreview() {
         <div className="device">
           <div className="device-bar"><span /><span /><span /><em>/b/lakshmi-tailors</em></div>
           <div className="site" lang={lang} dir={textDir(lang)}>
-            <ShopSite shop={SAMPLE_SHOP} lang={lang} />
+            <ShopSite shop={SAMPLE_SHOP} lang={lang} sample />
           </div>
         </div>
         <p className="lang-note">Sample shop. Shop owners talk to the assistant in Hindi, English, Tamil, Telugu, Kannada, Bengali or Marathi today; customers read every shop in all 23 languages.</p>

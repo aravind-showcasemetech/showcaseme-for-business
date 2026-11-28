@@ -6,7 +6,8 @@ import ShopSite from '@/components/ShopSite';
 import TrackTaps from '@/components/TrackTaps';
 import { shopForPage } from '@/lib/server/api.js';
 import { categoryLabel } from '@/lib/call/script.js';
-import { SITE_LANGUAGES, SITE_LANGUAGE, isSiteLanguage, textDir } from '@/lib/call/languages.js';
+import SiteLanguageMenu from '@/components/SiteLanguageMenu';
+import { isSiteLanguage, textDir } from '@/lib/call/languages.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,24 +29,11 @@ export default async function ShopPage({ params, searchParams }) {
 
   const owner = shop.language ?? 'hi';
   const lang = isSiteLanguage(query.lang) ? query.lang : owner;
-  const href = (code) => `?lang=${code}${query.preview === '1' ? '&preview=1' : ''}`;
 
   return (
     <div className="site-page">
       <main className="site" lang={lang} dir={textDir(lang)}>
-        <details className="site-langs">
-          <summary aria-label="Choose a language">{SITE_LANGUAGE[lang].native}</summary>
-          <ul>
-            {SITE_LANGUAGES.map((l) => (
-              <li key={l.code}>
-                <a href={href(l.code)} lang={l.code} dir={l.dir} aria-current={l.code === lang ? 'true' : undefined}>
-                  {l.native}
-                  {l.code !== 'en' && <small lang="en" dir="ltr">{l.name}</small>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        <SiteLanguageMenu lang={lang} extra={query.preview === '1' ? '&preview=1' : ''} />
         <ShopSite shop={shop} lang={lang} />
       </main>
       <TrackTaps slug={slug} />

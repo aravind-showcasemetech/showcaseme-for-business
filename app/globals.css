@@ -175,5 +175,10 @@ button { font: inherit; }
 .site-btn-whatsapp { background: #1f9d55; color: #fff; }
 .site-btn-directions { background: #eeeafc; color: #3b2a99; }
 .site-btn.is-off { opacity: 0.45; }
+.site-btn.is-sample { cursor: default; }
 .site-foot { margin-top: 16px; color: #8a8894; font-size: 0.8rem; text-align: center; }
 .browser .site { max-width: none; padding-bottom: 20px; }
+
+.sample-banner { margin: 0; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; text-align: center; font-size: 0.88rem; line-height: 1.45; background: #17161c; color: #f3f2f7; }
+.sample-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+.sample-banner a { color: #c9bcff; font-weight: 600; white-space: nowrap; }

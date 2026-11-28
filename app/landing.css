@@ -35,12 +35,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   padding: 14px clamp(16px, 4vw, 40px); background: var(--canvas); border-bottom: 1px solid var(--line);
 }
 .nav-brand { font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; }
-.nav-brand span { color: var(--accent); }
 .nav nav { display: flex; gap: 28px; }
 .nav nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .nav nav a:hover { color: var(--ink); }
 @media (max-width: 760px) { .nav nav { display: none; } }
-@media (max-width: 420px) { .nav-brand { font-size: 0.98rem; } .nav-brand span { display: none; } }
+@media (max-width: 420px) { .nav-brand { font-size: 0.95rem; } }
 
 /* buttons */
 .cta {
@@ -247,3 +246,36 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (max-width: 1240px) { .final { margin-inline: clamp(16px, 4vw, 40px); } }
 .landing-foot { padding: 0 24px 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }
 .landing-foot p { margin: 4px 0; }
+
+/* Sample websites: one small phone per made-up shop. */
+.examples { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px); }
+.examples-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.example-card {
+  display: flex; flex-direction: column; gap: 18px; height: 100%; padding: 14px 14px 22px; border-radius: 30px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.example-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.example-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.example-device { border: 8px solid var(--ink-fixed); border-radius: 26px; overflow: hidden; background: #fff; }
+.example-device .site { height: 380px; overflow: hidden; padding: 14px 14px 0; min-height: 0; font-size: 0.88rem; }
+.example-device .site-name { font-size: 1.35rem; margin-bottom: 8px; }
+.example-device .site-section { padding: 11px 0; }
+.example-device .site-section h2 { font-size: 0.95rem; margin-bottom: 4px; }
+.example-device .site-items li { padding: 5px 0; }
+.example-device .site-btn { min-height: 40px; font-size: 0.82rem; border-radius: 10px; }
+.example-device .site-actions { padding: 10px 0 12px; }
+.example-meta { padding: 0 6px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.example-meta h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+.example-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.example-tags > span { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); font-size: 0.8rem; font-weight: 600; }
+.example-open { margin-top: auto; font-weight: 700; color: var(--accent); }
+@media (max-width: 960px) { .examples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .examples-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; overscroll-behavior-x: contain;
+  }
+  .examples-grid > li { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .example-card { transition: none; } .example-card:hover { transform: none; } }

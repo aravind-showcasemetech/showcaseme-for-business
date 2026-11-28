@@ -1,4 +1,4 @@
-# Showcaseme™ for Business: voice prototype
+# Showcaseme for Business: voice prototype
 
 A kirana owner, a tailor or a salon owner gives one missed call. Our assistant calls back, talks with
 them in their own language, and publishes their shop's website before the call ends. To change
@@ -16,7 +16,8 @@ during the hackathon, 27 to 30 November 2026.
 docker compose up
 ```
 
-Open <http://localhost:3000> for the landing page (the problem, how it works, the languages), then
+Open <http://localhost:3000> for the landing page (the problem, how it works, sample websites, the
+languages), then
 **Try the call**, or go straight to <http://localhost:3000/try> in **Chrome or Edge** (their speech
 recognition is built in). Allow the microphone and press **Give a missed call**. No keys are needed:
 everything below works without them.
@@ -24,6 +25,12 @@ everything below works without them.
 Every shop's website can be read in **23 languages**: India's 22 scheduled languages and English. A
 customer picks theirs from the menu on the shop's page (`/b/<shop>?lang=ta`); Urdu, Kashmiri and Sindhi
 read right to left. The owner talks to the assistant in seven of them today (below).
+
+To see what a finished website looks like without making a call, open one of the six sample shops
+on the landing page (`/examples/<shop>`): a kirana in Patna (Hindi), a tailor in Madurai (Tamil), a
+salon in Hyderabad (Telugu), a mechanic in Bengaluru (Kannada), a tiffin centre in Pune (Marathi)
+and a sweet shop in Kolkata (Bengali). They are made up, and their Call and WhatsApp buttons go
+nowhere.
 
 One Next.js app does everything: the call page, the shops' public pages and the API routes. There is
 no separate backend.
@@ -125,15 +132,17 @@ Next.js (App Router), React and plain JavaScript. The only dependencies are `nex
 
 ```
 app/
-  page.jsx            the landing page: problem, how it works, features, languages
+  page.jsx            the landing page: problem, how it works, sample websites, features, languages
   landing.css         its styles: bento grid, marquees, sticky sections, scroll progress
   try/page.jsx        the call page
   b/[slug]/page.jsx   a shop's public website, rendered on the server for every visit
+  examples/[id]/      a sample shop's website, full size
   api/...             API routes; each one points to its handler in lib/server/api.js
   healthz/route.js    health check
 components/
   CallDemo.jsx        the phone screen, captions, keypad, sample calls, published shops
-  landing/            marquee, scroll reveal, and the language picker that redraws a sample shop
+  landing/            marquee, scroll reveal, the sample website cards, and the language picker
+  SiteLanguageMenu.jsx the 23-language menu on a shop's page
   ShopSite.jsx        the shop's website, drawn the same way in the preview and on the live page
   TrackTaps.jsx       counts taps on Call, WhatsApp and Directions
 lib/
@@ -143,10 +152,11 @@ lib/
     shop.js, site.js  the shop record, the changes an owner can make, the page's labels and links
     languages.js      the 23 languages a website can be read in, with script direction
     samples.js        the scripted owner for the sample calls
+    examples.js       the six made-up sample shops
   nlu/                rule-based understanding: numbers, yes/no, items, hours, address, changes
   server/             API handlers, checks on every input, the JSON store, optional AI and cloud speech
   client/             browser speech, cloud speech, sample voice, ring and street noise
-test/                 42 tests: understanding in seven languages, websites in 23, the whole call, the sample calls, the API
+test/                 46 tests: understanding in seven languages, websites in 23, the whole call, the sample calls and shops, the API
 ```
 
 ### From browser to phone line
@@ -173,7 +183,8 @@ npm test
   for seven languages; unusual phrasings, dialects and long rambling answers need the AI key. The
   Tamil, Telugu, Kannada, Bengali and Marathi lines were written for this prototype and should be
   checked by native speakers.
-- The website labels in the other 16 languages were also drafted for this prototype. Gujarati,
+- The website labels in the other 16 languages, and the price units ("per kg", "per plate") in all
+  but English and Hindi, were also drafted for this prototype. Gujarati,
   Punjabi, Malayalam, Odia, Assamese, Urdu and Nepali are closest to ready; Konkani, Maithili, Dogri,
   Bodo, Sanskrit, Kashmiri, Sindhi, Manipuri and Santali most need a native speaker's review. Day and
   month names come from the browser's own language data, so they are standard everywhere.
@@ -184,4 +195,3 @@ npm test
   would prove the number through the phone line itself.
 - The server stores the shop details only. It does not keep audio or call transcripts.
 
-Showcaseme™ is a trademark of SHOWCASEME TECHNOLOGIES PRIVATE LIMITED.

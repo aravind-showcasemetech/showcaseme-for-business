@@ -3,6 +3,10 @@ import './landing.css';
 import Reveal from '@/components/landing/Reveal';
 import Marquee from '@/components/landing/Marquee';
 import LanguagePreview from '@/components/landing/LanguagePreview';
+import Examples from '@/components/landing/Examples';
+
+// Rendered per request so the open and closed badges on the sample shops are true right now.
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Showcaseme for Business: your shop online, one missed call',
@@ -89,10 +93,11 @@ export default function Landing() {
       <div className="scroll-progress" aria-hidden="true" />
 
       <header className="nav">
-        <a className="nav-brand" href="#top">Showcaseme™ <span>for Business</span></a>
+        <a className="nav-brand" href="#top">Showcaseme for Business</a>
         <nav aria-label="Sections">
           <a href="#problem">The problem</a>
           <a href="#how">How it works</a>
+          <a href="#examples">Examples</a>
           <a href="#languages">Languages</a>
         </nav>
         <a className="cta cta-small" href="/try">Try the call</a>
@@ -187,6 +192,15 @@ export default function Landing() {
           </ol>
         </section>
 
+        <section id="examples" className="examples">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow">Sample websites</p>
+            <h2>What one call makes.</h2>
+            <p>Six made-up shops, each set up by its owner talking in their own language. Tap one to open the full website.</p>
+          </div>
+          <Examples />
+        </section>
+
         <section className="features">
           <div className="section-head" data-reveal>
             <p className="eyebrow">Built for how India talks</p>
@@ -271,7 +285,6 @@ export default function Landing() {
 
       <footer className="landing-foot">
         <p>Prototype for India Runs on Voice (Scaler × Wispr Flow).</p>
-        <p>Showcaseme™ is a trademark of SHOWCASEME TECHNOLOGIES PRIVATE LIMITED.</p>
       </footer>
     </div>
   );
