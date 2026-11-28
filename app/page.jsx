@@ -165,6 +165,9 @@ export default function Landing() {
               <a href="/demo/showcaseme-for-business-demo.mp4">Download the demo video</a>
             </video>
           </div>
+          <p className="demo-links">
+            Also on YouTube: <a href="https://youtu.be/h_NqUW6yq4g" target="_blank" rel="noopener">youtu.be/h_NqUW6yq4g</a>
+          </p>
         </section>
 
         <section id="problem" className="problem">
