@@ -43,6 +43,7 @@ test('config says AI and cloud voice are off without keys', async () => {
   assert.equal(status, 200);
   assert.equal(body.ai, false);
   assert.equal(body.cloudSpeech, false);
+  assert.equal(body.storage, 'files');
   assert.equal(body.languages.ta, 'Tamil');
 });
 

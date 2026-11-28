@@ -146,6 +146,10 @@ test('the whole API runs on Redis when its URL and token are set, and never logs
       return { status: res.status, body: res.status === 204 ? null : await res.json() };
     };
 
+    const cfg = await call(api.getConfig);
+    assert.equal(cfg.body.storage, 'Upstash Redis');
+    assert.ok(!JSON.stringify(cfg.body).includes(TOKEN) && !JSON.stringify(cfg.body).includes(URL_), 'config names the store, never its address or token');
+
     const before = await call(api.getCaller, { params: { phone: SHOP.phone } });
     assert.equal(before.status, 200, 'a caller lookup answers instead of 502');
     assert.deepEqual(before.body, { shop: null, draft: null });
