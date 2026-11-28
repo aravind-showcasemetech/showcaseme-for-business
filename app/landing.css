@@ -279,3 +279,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   .examples-grid > li { scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .example-card { transition: none; } .example-card:hover { transform: none; } }
+
+/* Product demo video. */
+.demo { max-width: 1160px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px) clamp(24px, 4vw, 48px); }
+.demo-frame { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-fixed); aspect-ratio: 16 / 9; }
+.demo-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ink-fixed); }
+.demo-frame a { color: var(--paper-fixed); }
+@media (max-width: 600px) { .demo-frame { border-radius: 18px; } }

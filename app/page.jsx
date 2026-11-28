@@ -95,6 +95,7 @@ export default function Landing() {
       <header className="nav">
         <a className="nav-brand" href="#top">Showcaseme for Business</a>
         <nav aria-label="Sections">
+          <a href="#demo">Demo</a>
           <a href="#problem">The problem</a>
           <a href="#how">How it works</a>
           <a href="#examples">Examples</a>
@@ -114,7 +115,7 @@ export default function Landing() {
             </p>
             <div className="cta-row">
               <a className="cta" href="/try">Give a missed call</a>
-              <a className="cta cta-ghost" href="#how">See how it works</a>
+              <a className="cta cta-ghost" href="#demo">Watch the demo</a>
             </div>
             <ul className="hero-facts">
               <li><strong>7</strong> languages on the call</li>
@@ -150,6 +151,21 @@ export default function Landing() {
         </section>
 
         <Marquee items={GREETINGS} label="Greetings in India's languages" />
+
+        <section id="demo" className="demo">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow">Product demo</p>
+            <h2>See it work in two minutes.</h2>
+            <p>A setup call in Hindi, the website it makes, the 23 languages it reads in, and an update call. Recorded from this prototype; the narration voice is from ElevenLabs.</p>
+          </div>
+          <div className="demo-frame" data-reveal>
+            <video controls preload="none" playsInline poster="/demo/poster.jpg" width="1920" height="1080">
+              <source src="/demo/showcaseme-for-business-demo.mp4" type="video/mp4" />
+              <track kind="captions" src="/demo/captions.vtt" srcLang="en" label="English" />
+              <a href="/demo/showcaseme-for-business-demo.mp4">Download the demo video</a>
+            </video>
+          </div>
+        </section>
 
         <section id="problem" className="problem">
           <div className="problem-sticky">

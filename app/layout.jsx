@@ -1,8 +1,23 @@
 import './globals.css';
 
+// Share previews need absolute links: set SITE_URL to the address the app is served from.
+const siteUrl = process.env.SITE_URL || `http://localhost:${process.env.PORT || 3000}`;
+const description = 'A shop owner gives a missed call, talks in their own language, and gets a website before the call ends.';
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Showcaseme for Business: voice prototype',
-  description: 'A shop owner gives a missed call, talks in their own language, and gets a website before the call ends.',
+  description,
+  applicationName: 'Showcaseme for Business',
+  openGraph: { type: 'website', siteName: 'Showcaseme for Business', title: 'Showcaseme for Business: give a missed call, get a website', description },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f4f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#121116' },
+  ],
 };
 
 export default function RootLayout({ children }) {

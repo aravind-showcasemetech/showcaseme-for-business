@@ -15,10 +15,9 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const shop = await shopForPage(slug, { countVisit: false });
   if (!shop) return { title: 'Shop not found' };
-  return {
-    title: `${shop.name} | ${categoryLabel(shop.category ?? 'other', 'en')}`,
-    description: [categoryLabel(shop.category ?? 'other', shop.language), shop.location?.address].filter(Boolean).join(', '),
-  };
+  const title = `${shop.name} | ${categoryLabel(shop.category ?? 'other', 'en')}`;
+  const description = [categoryLabel(shop.category ?? 'other', shop.language), shop.location?.address].filter(Boolean).join(', ');
+  return { title, description, openGraph: { type: 'website', title, description, images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }] } };
 }
 
 export default async function ShopPage({ params, searchParams }) {

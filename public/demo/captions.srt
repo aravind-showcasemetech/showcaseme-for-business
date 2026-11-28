@@ -1,0 +1,128 @@
+1
+00:00:03,600 --> 00:00:06,670
+India has six point three crore small businesses.
+
+2
+00:00:07,088 --> 00:00:11,065
+Almost all of them are one person, or one family, running a shop.
+
+3
+00:00:11,466 --> 00:00:18,196
+Most have no website, because every website builder starts with an email, a password, and typing in English.
+
+4
+00:00:18,576 --> 00:00:21,468
+And only one in ten Indians speaks English.
+
+5
+00:00:21,968 --> 00:00:24,491
+Showcaseme for Business needs none of that.
+
+6
+00:00:24,878 --> 00:00:26,278
+The owner gives a missed call.
+
+7
+00:00:26,640 --> 00:00:32,234
+Our assistant calls back, and builds the website just by talking with them, in their own language.
+
+8
+00:00:32,734 --> 00:00:34,582
+Here is a setup call in Hindi.
+
+9
+00:00:35,027 --> 00:00:37,252
+The owner's side is scripted for this demo.
+
+10
+00:00:37,579 --> 00:00:41,642
+The assistant, the understanding, and the website are all real.
+
+11
+00:00:45,384 --> 00:00:47,544
+On a noisy line, it asks again.
+
+12
+00:00:48,000 --> 00:00:52,933
+And when the owner says, samajh nahi aaya, it explains the question with an example.
+
+13
+00:00:56,984 --> 00:00:59,046
+Prices come the way people say them.
+
+14
+00:00:59,534 --> 00:01:02,812
+Saade teen sau becomes three hundred and fifty rupees.
+
+15
+00:01:03,186 --> 00:01:06,623
+And when the owner corrects it, the assistant fixes it.
+
+16
+00:01:10,584 --> 00:01:14,952
+Every answer is read back, and nothing is saved without a spoken yes.
+
+17
+00:01:15,354 --> 00:01:19,910
+Meanwhile, the website builds itself, live, right next to the call.
+
+18
+00:01:21,084 --> 00:01:26,962
+When the owner says yes, the website goes live, and the link is ready to share on WhatsApp.
+
+19
+00:01:29,084 --> 00:01:33,087
+Customers can call, message, or get directions in one tap.
+
+20
+00:01:33,410 --> 00:01:38,419
+They can read the shop in any of India's twenty-two scheduled languages, or in English.
+
+21
+00:01:38,761 --> 00:01:42,485
+Urdu, Kashmiri and Sindhi even read right to left.
+
+22
+00:01:43,385 --> 00:01:45,305
+Changes are just another call.
+
+23
+00:01:45,786 --> 00:01:54,147
+The owner can ask to hear the website read aloud, or say the shop is closed this Sunday, and the page updates before the call ends.
+
+24
+00:01:57,235 --> 00:01:58,620
+A kirana in Patna.
+
+25
+00:01:59,073 --> 00:02:00,545
+A salon in Hyderabad.
+
+26
+00:02:00,893 --> 00:02:02,325
+A sweet shop in Kolkata.
+
+27
+00:02:02,783 --> 00:02:05,296
+The assistant talks in seven languages today.
+
+28
+00:02:05,744 --> 00:02:08,453
+In this prototype, the call runs in the browser.
+
+29
+00:02:08,899 --> 00:02:15,991
+Next, the same call runs on a real phone number, so the owner never needs a smartphone, an app, or an email.
+
+30
+00:02:16,841 --> 00:02:18,406
+Showcaseme for Business.
+
+31
+00:02:18,749 --> 00:02:19,635
+Give a missed call.
+
+32
+00:02:19,997 --> 00:02:21,047
+Get a website.
+

@@ -16,8 +16,8 @@ during the hackathon, 27 to 30 November 2026.
 docker compose up
 ```
 
-Open <http://localhost:3000> for the landing page (the problem, how it works, sample websites, the
-languages), then
+Open <http://localhost:3000> for the landing page (a two-minute product demo video, the problem, how
+it works, sample websites, the languages), then
 **Try the call**, or go straight to <http://localhost:3000/try> in **Chrome or Edge** (their speech
 recognition is built in). Allow the microphone and press **Give a missed call**. No keys are needed:
 everything below works without them.
@@ -121,6 +121,7 @@ Copy `.env.example` to `.env` and fill in what you have, then `docker compose up
 |---|---|---|
 | `GEMINI_API_KEY` and `GEMINI_MODEL` | An AI model reads every answer, in any language and any mix, with the rules as fallback. | Built-in rules for all seven languages: names, kinds of shop, items and prices (spoken numbers included), days and hours, addresses, yes and no. |
 | `SARVAM_API_KEY` | Sarvam AI speech: language detection from the first reply, code-mixed transcripts, natural Indian voices ("Use cloud voice" in Test options). | The browser's own speech recognition and voices. `/api/stt` and `/api/tts` answer "key not set". |
+| `SITE_URL` | The public address in link previews (WhatsApp, X, LinkedIn), for example `https://shop.example.com`. | Previews point at `http://localhost:3000`. |
 
 If the AI model or cloud speech is slow, fails or runs out of credit, the call falls back to the
 rules and the browser's voice and keeps going.
@@ -139,6 +140,11 @@ app/
   examples/[id]/      a sample shop's website, full size
   api/...             API routes; each one points to its handler in lib/server/api.js
   healthz/route.js    health check
+  icon.svg, favicon.ico, apple-icon.png, manifest.js, opengraph-image.png
+                      browser and home-screen icons, install manifest, link-preview image
+public/
+  demo/               the product demo video, its poster and captions (narration voice: ElevenLabs)
+  icon-*.png          home-screen icons for the install manifest
 components/
   CallDemo.jsx        the phone screen, captions, keypad, sample calls, published shops
   landing/            marquee, scroll reveal, the sample website cards, and the language picker
