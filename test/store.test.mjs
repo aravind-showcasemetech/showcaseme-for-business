@@ -117,10 +117,16 @@ test('the Redis store keeps shops, addresses, drafts and events', async () => {
   assert.deepEqual(await store.week('lakshmi-tailors'), { visits: 0, calls: 0, whatsapp: 0, directions: 0 });
 });
 
-test('a wrong Redis token is an error, not an empty store', async () => {
+test('a wrong Redis token is an error, not an empty store, and the API says why', async () => {
   const up = fakeUpstash();
   const store = new RedisStore({ url: URL_, token: 'wrong' }, { fetchImpl: up.fetch });
   await assert.rejects(store.load(), /Upstash Redis answered 401/);
+
+  const { getStore, StoreUnavailable } = await import('../lib/server/store.js');
+  const key = Symbol.for('showcaseme.store');
+  globalThis.fetch = up.fetch;
+  await assert.rejects(getStore({ kv: { url: URL_, token: 'wrong' } }), (err) => err instanceof StoreUnavailable && /Upstash Redis: .*401/.test(err.message));
+  assert.equal(globalThis[key], null, 'a failed start is not kept, so the next request tries again');
 });
 
 test('the whole API runs on Redis when its URL and token are set, and never logs the token', async () => {
