@@ -143,7 +143,7 @@ app/
   icon.svg, favicon.ico, apple-icon.png, manifest.js, opengraph-image.png
                       browser and home-screen icons, install manifest, link-preview image
 public/
-  demo/               the product demo video, its poster and captions (narration voice: ElevenLabs)
+  demo/               the product demo video, its poster and captions (voice and music: ElevenLabs)
   icon-*.png          home-screen icons for the install manifest
 components/
   CallDemo.jsx        the phone screen, captions, keypad, sample calls, published shops

@@ -156,7 +156,7 @@ export default function Landing() {
           <div className="section-head" data-reveal>
             <p className="eyebrow">Product demo</p>
             <h2>See it work in two minutes.</h2>
-            <p>A setup call in Hindi, the website it makes, the 23 languages it reads in, and an update call. Recorded from this prototype; the narration voice is from ElevenLabs.</p>
+            <p>A setup call in Hindi, the website it makes, the 23 languages it reads in, and an update call. Recorded from this prototype; the narration voice and the music are from ElevenLabs.</p>
           </div>
           <div className="demo-frame" data-reveal>
             <video controls preload="none" playsInline poster="/demo/poster.jpg" width="1920" height="1080">
