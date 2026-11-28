@@ -10,6 +10,9 @@ No app, no form, no typing, no English needed. Theme: **Livelihoods and small bu
 This repository is the working prototype for India Runs on Voice (Scaler × Wispr Flow), written
 during the hackathon, 27 to 30 November 2026.
 
+**Demo video (2:22):** <https://youtu.be/h_NqUW6yq4g>: a setup call in Hindi, the website it makes,
+the 23 languages it reads in, and an update call. Every scene is recorded from this app.
+
 ## Run it
 
 ```bash
@@ -121,7 +124,8 @@ Copy `.env.example` to `.env` and fill in what you have, then `docker compose up
 |---|---|---|
 | `GEMINI_API_KEY` and `GEMINI_MODEL` | An AI model reads every answer, in any language and any mix, with the rules as fallback. | Built-in rules for all seven languages: names, kinds of shop, items and prices (spoken numbers included), days and hours, addresses, yes and no. |
 | `SARVAM_API_KEY` | Sarvam AI speech: language detection from the first reply, code-mixed transcripts, natural Indian voices ("Use cloud voice" in Test options). | The browser's own speech recognition and voices. `/api/stt` and `/api/tts` answer "key not set". |
-| `SITE_URL` | The public address in link previews (WhatsApp, X, LinkedIn), for example `https://shop.example.com`. | Previews point at `http://localhost:3000`. |
+| `SITE_URL` | The public address in link previews (WhatsApp, X, LinkedIn), for example `https://shop.example.com`. | On Vercel, the project's production address; elsewhere `http://localhost:3000`. |
+| `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`) | Shops are kept in Upstash Redis, which every server instance shares. Needed on Vercel and other serverless hosts. | Shops are kept in a JSON file in `DATA_DIR`. |
 
 If the AI model or cloud speech is slow, fails or runs out of credit, the call falls back to the
 rules and the browser's voice and keeps going.
@@ -160,9 +164,9 @@ lib/
     samples.js        the scripted owner for the sample calls
     examples.js       the six made-up sample shops
   nlu/                rule-based understanding: numbers, yes/no, items, hours, address, changes
-  server/             API handlers, checks on every input, the JSON store, optional AI and cloud speech
+  server/             API handlers, checks on every input, the store (JSON file or Upstash Redis), optional AI and cloud speech
   client/             browser speech, cloud speech, sample voice, ring and street noise
-test/                 46 tests: understanding in seven languages, websites in 23, the whole call, the sample calls and shops, the API
+test/                 50 tests: understanding in seven languages, websites in 23, the whole call, the sample calls and shops, the API, both stores
 ```
 
 ### From browser to phone line
@@ -173,6 +177,20 @@ browser's microphone and speaker produce and play them (`lib/client/voice.js`). 
 a telephony provider's streaming webhook feeds the same events from the phone line and plays the
 `say` actions back, with cloud speech for recognition and voice. The missed call becomes the
 provider's missed-call number, and the link goes out through the WhatsApp Business API and SMS.
+
+## Deploy on Vercel
+
+The app runs on Vercel as it is, but Vercel's disk is read-only and its server instances come and
+go, so shops need a shared store:
+
+1. In the Vercel project, open **Storage**, choose **Upstash for Redis** (free plan is enough) and
+   connect it to the project for all environments. This sets `KV_REST_API_URL` and
+   `KV_REST_API_TOKEN`.
+2. Redeploy. The log says `Storage: Upstash Redis`.
+
+Without it the app still answers, keeping shops in `/tmp`, but a published shop can disappear or
+be missing on another instance, and the log warns about it. Add the optional keys above in
+**Settings → Environment Variables** the same way.
 
 ## Tests
 

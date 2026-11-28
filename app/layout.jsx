@@ -1,7 +1,8 @@
 import './globals.css';
 
-// Share previews need absolute links: set SITE_URL to the address the app is served from.
-const siteUrl = process.env.SITE_URL || `http://localhost:${process.env.PORT || 3000}`;
+// Share previews need absolute links: SITE_URL, else the production address Vercel provides, else localhost.
+const siteUrl = process.env.SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : `http://localhost:${process.env.PORT || 3000}`);
 const description = 'A shop owner gives a missed call, talks in their own language, and gets a website before the call ends.';
 
 export const metadata = {
