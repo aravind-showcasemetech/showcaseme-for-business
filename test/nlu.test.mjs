@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { findNumbers, readMobile, normalizeDigits } from '../lib/nlu/numbers.js';
+import { findNumbers, readMobile, normalizeDigits, looseClashes } from '../lib/nlu/numbers.js';
 import {
   yesNo, isBack, isDone, detectLanguage, shopName, category, items, hours, location, update, field,
   isRepeat, isHelp, wantsSite,
@@ -9,6 +9,44 @@ import {
 import { slugify } from '../lib/call/shop.js';
 
 const value = (text) => findNumbers(text).numbers.map((n) => n.value);
+
+// Hindi has a word of its own for every number from 1 to 99 (बावन is 52, not "fifty two").
+const HINDI_1_TO_99 = `एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस
+इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस
+अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन
+तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर
+इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी
+छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पंचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे`.split(/\s+/);
+
+test('reads every Hindi number word from 1 to 99', () => {
+  assert.equal(HINDI_1_TO_99.length, 99);
+  HINDI_1_TO_99.forEach((word, i) => assert.deepEqual(value(word), [i + 1], word));
+  assert.deepEqual(looseClashes(), [], 'no loose spelling stands for two numbers');
+});
+
+test('forgives how Hindi numbers get written: nukta, anusvara, vowels, English letters', () => {
+  assert.deepEqual(value('अड\u093Cतीस'), [38], 'ड़ as two characters');
+  assert.deepEqual(value('अ\u095Cतीस'), [38], 'ड़ as one character');
+  assert.deepEqual(value('चौसठ'), [64]);
+  assert.deepEqual(value('तेंतीस'), [33]);
+  assert.deepEqual(value('तैतीस'), [33]);
+  for (const w of ['baavan', 'bavan', 'bawan', 'baawan']) assert.deepEqual(value(w), [52], w);
+  assert.deepEqual(value('chhappan'), [56]);
+  assert.deepEqual(value('chappan'), [56]);
+  assert.deepEqual(value('ikyaavan'), [51]);
+  assert.deepEqual(value('ninyanve'), [99]);
+  assert.deepEqual(value('एक सौ बावन'), [152]);
+  assert.deepEqual(value('दो सौ निन्यानवे'), [299]);
+  for (const w of ['tin', 'constructor', 'toString', 'hasOwnProperty']) assert.deepEqual(value(w), [], `${w} is not a number`);
+});
+
+test('reads items priced in Hindi number words', () => {
+  assert.deepEqual(items('आटा बावन रुपये किलो, चावल साठ रुपये किलो'), [
+    { name: 'आटा', price: 52, unit: 'kilo' }, { name: 'चावल', price: 60, unit: 'kilo' },
+  ]);
+  assert.deepEqual(items('aata baavan rupaye kilo'), [{ name: 'Aata', price: 52, unit: 'kilo' }]);
+  assert.deepEqual(items('पोहे अड़तीस रुपये प्लेट'), [{ name: 'पोहे', price: 38, unit: 'plate' }]);
+});
 
 test('reads prices the way Indian speakers say them', () => {
   assert.deepEqual(value('saade teen sau'), [350]);

@@ -169,7 +169,7 @@ lib/
   nlu/                rule-based understanding: numbers, yes/no, items, hours, address, changes
   server/             API handlers, checks on every input, the store (JSON file or Upstash Redis), optional AI and cloud speech
   client/             browser speech, cloud speech, sample voice, ring and street noise
-test/                 50 tests: understanding in seven languages, websites in 23, the whole call, the sample calls and shops, the API, both stores
+test/                 53 tests: understanding in seven languages, websites in 23, the whole call, the sample calls and shops, the API, both stores
 ```
 
 ### From browser to phone line
